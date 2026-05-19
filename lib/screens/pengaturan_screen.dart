@@ -46,14 +46,6 @@ class PengaturanScreen extends StatelessWidget {
               ),
               _buildMenuItem(
                 context,
-                icon: Icons.person_add_rounded,
-                label: 'Register',
-                onTap: () {
-                  // TODO: Navigasi ke register jika dari sini
-                },
-              ),
-              _buildMenuItem(
-                context,
                 icon: Icons.settings_rounded,
                 label: 'Pengaturan Akun',
                 onTap: () {

@@ -137,9 +137,27 @@ class AboutScreen extends StatelessWidget {
                   ),
                   const Divider(height: 24, color: Color(0xFFE3EBF6)),
                   
-                  _buildTeamMember(name: 'Adellia Indra', role: 'Flutter Developer'),
-                  _buildTeamMember(name: 'Anggota 2', role: 'UI/UX Designer'),
-                  _buildTeamMember(name: 'Anggota 3', role: 'Backend Developer'),
+                  _buildTeamMember(
+                    name: 'Adellia Indra',
+                    role: 'Flutter Developer',
+                    email: 'adellia.smk4@sch.id',
+                    github: 'github.com/adelliaindra',
+                    linkedin: 'linkedin.com/in/adelliaindra',
+                  ),
+                  _buildTeamMember(
+                    name: 'Nama Anggota 2',
+                    role: 'UI/UX Designer',
+                    email: 'anggota2.smk4@sch.id',
+                    github: 'github.com/anggota2',
+                    linkedin: 'linkedin.com/in/anggota3',
+                  ),
+                  _buildTeamMember(
+                    name: 'Nama Anggota 3',
+                    role: 'Backend Developer',
+                    email: 'anggota3.smk4@sch.id',
+                    github: 'github.com/anggota3',
+                    linkedin: 'linkedin.com/in/anggota3',
+                  ),
                 ],
               ),
             ),
@@ -163,41 +181,153 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTeamMember({required String name, required String role}) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+   Widget _buildTeamMember({
+    required String name,
+    required String role,
+    required String email,
+    required String github,
+    String? linkedin, // opsional
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFD),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: const Color(0xFFE3EBF6),
+          width: 1,
+        ),
+      ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(25),
-            child: Container(
-              width: 40,
-              height: 40,
-              color: const Color(0xFFE3EBF6),
-              child: Icon(Icons.person, size: 22, color: const Color(0xFF0245A3).withOpacity(0.5)),
+          // Avatar
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: const Color(0xFF0245A3).withOpacity(0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(
+              Icons.person_rounded,
+              size: 26,
+              color: Color(0xFF0245A3),
             ),
           ),
-          const SizedBox(width: 12),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name,
-                style: GoogleFonts.inter(
-                  color: const Color(0xFF1A1A2E),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+
+          const SizedBox(width: 14),
+
+          // Info
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Nama
+                Text(
+                  name,
+                  style: GoogleFonts.inter(
+                    color: const Color(0xFF1A1A2E),
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                role,
-                style: GoogleFonts.inter(
-                  color: Colors.grey[500],
-                  fontSize: 12,
+
+                const SizedBox(height: 4),
+
+                // Role
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0245A3).withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    role,
+                    style: GoogleFonts.inter(
+                      color: const Color(0xFF0245A3),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
-              ),
-            ],
+
+                const SizedBox(height: 10),
+
+                // Email
+                Row(
+                  children: [
+                    Icon(
+                      Icons.email_outlined,
+                      size: 14,
+                      color: Colors.grey[500],
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        email,
+                        style: GoogleFonts.inter(
+                          color: Colors.grey[600],
+                          fontSize: 12,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 6),
+
+                // GitHub
+                Row(
+                  children: [
+                    // Icon GitHub sederhana (karena gak ada package, pakai code icon)
+                    Icon(
+                      Icons.code,
+                      size: 14,
+                      color: Colors.grey[500],
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        github,
+                        style: GoogleFonts.inter(
+                          color: Colors.grey[600],
+                          fontSize: 12,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+
+                // LinkedIn (kalau ada)
+                if (linkedin != null && linkedin.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.link_rounded,
+                        size: 14,
+                        color: Colors.grey[500],
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          linkedin,
+                          style: GoogleFonts.inter(
+                            color: Colors.grey[600],
+                            fontSize: 12,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
           ),
         ],
       ),
